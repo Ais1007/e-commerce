@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard Overview — KENDASTORE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a067b80b4dee8cc4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#A16207',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#002555',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B3B6F',
+        'light-on-primary-container': '#D8E2FF',
+        'light-secondary': '#AB3600',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCF',
+        'light-on-secondary-container': '#390C00',
+        'light-tertiary': '#3E1E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCC3',
+        'light-on-tertiary-container': '#2F1500',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FC',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FC',
+        'light-surface-dim': '#D8DADD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F7',
+        'light-surface-container': '#ECEEF1',
+        'light-surface-container-high': '#E6E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E2ED',
+        'light-on-surface-variant': '#43474F',
+        'light-outline': '#747780',
+        'light-outline-variant': '#C4C6D1',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F4',
+        'light-inverse-primary': '#ACC7FF',
+        'dark-primary': '#ACC7FF',
+        'dark-on-primary': '#0A2F63',
+        'dark-primary-container': '#1B3B6F',
+        'dark-on-primary-container': '#D8E2FF',
+        'dark-secondary': '#FFB59C',
+        'dark-on-secondary': '#5C1900',
+        'dark-secondary-container': '#822700',
+        'dark-on-secondary-container': '#FFDBCF',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#5E3000',
+        'dark-on-tertiary-container': '#FFDCC3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#363A3C',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2D',
+        'dark-surface-container-highest': '#323538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#43474F',
+        'dark-on-surface-variant': '#C4C6D1',
+        'dark-outline': '#8E909A',
+        'dark-outline-variant': '#43474F',
+        'dark-inverse-surface': '#E0E3E6',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#415E94',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Sidebar Admin (Admin Shell Parity) -->
+    <aside class="w-64 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant hidden lg:flex flex-col justify-between min-h-screen sticky top-0">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <a href="#admin-dashboard" class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 bg-light-primary text-light-on-primary rounded-sm flex items-center justify-center font-headline text-title-md" aria-hidden="true">K</span>
+            <span class="font-headline text-headline-sm tracking-tight text-light-on-surface" data-design-text-token="headline-sm">KENDASTORE</span>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Admin</span>
+        </a>
+
+        <nav aria-label="Navigasi Admin" class="flex flex-col gap-gutter-xs">
+          <a href="#admin-dashboard" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard Overview</span>
+          </a>
+          <a href="#admin-produk" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg">Produk &amp; Kategori</span>
+          </a>
+          <a href="#admin-pesanan" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Pesanan &amp; Pembayaran</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Admin Showroom</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">admin@kendastore.id</span>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="#katalog" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Lihat Toko</a>
+          <a href="#logout" class="font-label text-label-sm text-light-error hover:underline" data-design-text-token="label-sm">Keluar</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Area Konten Utama Admin -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Dashboard Overview</h1>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">sensors</span>
+            <span data-design-text-token="label-sm">Webhook Midtrans: Aktif</span>
+          </span>
+          <button id="refresh-dashboard-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant rounded font-label text-label-lg hover:border-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-lg">Refresh Data</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin max-w-7xl w-full mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- 4 Kartu Metrik Ringkasan (PRD 3.1) -->
+        <section aria-label="Ringkasan Metrik Toko" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="bg-light-surface-container-lowest rounded-lg shadow-sm border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Total Produk Aktif</span>
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">two_wheeler</span>
+            </div>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">8 Unit</p>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">1 unit stok habis (CBR250RR SP)</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-lg shadow-sm border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Total Pesanan</span>
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">shopping_bag</span>
+            </div>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">42</p>
+            <span class="font-label text-label-sm text-warning" data-design-text-token="label-sm">4 menunggu pembayaran</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-lg shadow-sm border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Transaksi Berhasil</span>
+              <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">verified</span>
+            </div>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">34</p>
+            <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Terverifikasi Midtrans Settlement</span>
+          </article>
+
+          <article class="bg-light-primary text-light-on-primary rounded-lg shadow-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">Pendapatan Lunas (PAID)</span>
+              <span class="material-symbols-outlined text-title-md text-light-on-primary-container" aria-hidden="true">payments</span>
+            </div>
+            <p class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">Rp 1.482.500.000</p>
+            <span class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">Periode Desember 2026</span>
+          </article>
+        </section>
+
+        <!-- Pesanan Terbaru & Log Notifikasi Webhook Midtrans (PRD 3.1 & 3.6) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Kolom Kiri: Pesanan Terbaru & Menunggu Pembayaran -->
+          <div class="lg:col-span-7 bg-light-surface-container-lowest rounded-lg shadow-sm border border-light-outline-variant overflow-hidden">
+            <div class="p-gutter-lg border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Pesanan Terbaru</h2>
+              <a href="#admin-pesanan" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Kelola Semua</a>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Order</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Customer</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Total</th>
+                    <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">KND-20261220-0482</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Raka Pratama</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Rp 46.750.000</td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-gutter-sm py-gutter-xs bg-success text-on-success rounded-full font-label text-label-sm">
+                        <span data-design-text-token="label-sm">PAID</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">KND-20261219-0475</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Nadia Kusuma</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Rp 275.350.000</td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-gutter-sm py-gutter-xs bg-warning text-on-warning rounded-full font-label text-label-sm">
+                        <span data-design-text-token="label-sm">PENDING</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">KND-20261218-0441</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Dimas Wijaya</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Rp 9.450.000</td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-gutter-sm py-gutter-xs bg-warning text-on-warning rounded-full font-label text-label-sm">
+                        <span data-design-text-token="label-sm">PENDING</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">KND-20261215-0412</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Bagas Santoso</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Rp 248.200.000</td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-gutter-sm py-gutter-xs bg-success text-on-success rounded-full font-label text-label-sm">
+                        <span data-design-text-token="label-sm">PAID</span>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Notifikasi Webhook Midtrans Terbaru (PRD 3.6) -->
+          <div class="lg:col-span-5 bg-light-surface-container-lowest rounded-lg shadow-sm border border-light-outline-variant overflow-hidden">
+            <div class="p-gutter-lg border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Notifikasi Pembayaran</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Webhook Log</span>
+            </div>
+
+            <div class="divide-y divide-light-outline-variant">
+              <div class="p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-success mt-gutter-xs shrink-0" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Pembayaran Berhasil (settlement)</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">KND-20261220-0482 · BCA VA · 05:58 WIB</p>
+                </div>
+              </div>
+
+              <div class="p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-warning mt-gutter-xs shrink-0" aria-hidden="true">schedule</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Menunggu Pembayaran (pending)</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">KND-20261219-0475 · Mandiri VA · 16:40 WIB</p>
+                </div>
+              </div>
+
+              <div class="p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-error mt-gutter-xs shrink-0" aria-hidden="true">cancel</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Transaksi Kedaluwarsa (expire)</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">KND-20261217-0430 · QRIS · 11:05 WIB</p>
+                </div>
+              </div>
+
+              <div class="p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary mt-gutter-xs shrink-0" aria-hidden="true">add_shopping_cart</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Pesanan Baru Dibuat</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">KND-20261220-0482 · Snap Token terbit · 05:52 WIB</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <div id="action-toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-40 bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-md rounded-md shadow-md flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md text-on-success" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-lg" data-design-text-token="label-lg">Data diperbarui</span>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('refresh-dashboard-btn');
+      var toast = document.getElementById('action-toast');
+      var msg = document.getElementById('toast-message');
+      var timer = null;
+      btn.addEventListener('click', function () {
+        msg.textContent = 'Status transaksi & webhook Midtrans disinkronkan';
+        toast.hidden = false;
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.hidden = true; }, 2400);
+      });
+    })();
+  </script>
+
+
+</body></html>

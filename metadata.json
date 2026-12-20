@@ -1,0 +1,6 @@
+{
+  "name": "KENDASTORE",
+  "description": "Katalog kendaraan listrik, motor harian, mobil kompak, dan aksesori resmi dengan pembayaran Midtrans Snap dan dashboard admin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

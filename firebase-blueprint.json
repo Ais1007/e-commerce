@@ -1,0 +1,519 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer or admin account profile stored under users/{userId}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "role": {
+          "type": "string",
+          "enum": ["CUSTOMER", "ADMIN"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "email", "role", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted admin role registry marker document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Vehicle and accessory catalog category.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "slug", "isActive", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Public showroom vehicle or accessory listing managed by admins.",
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "categoryName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "shortSpec": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "price": {
+          "type": "number"
+        },
+        "stock": {
+          "type": "integer"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "gallery": {
+          "type": "array",
+          "description": "Bounded list of up to 8 gallery image URLs."
+        },
+        "specs": {
+          "type": "array",
+          "description": "Bounded list of up to 12 technical specification label/value maps."
+        },
+        "isFeatured": {
+          "type": "boolean"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "sku",
+        "categoryId",
+        "categoryName",
+        "name",
+        "slug",
+        "shortSpec",
+        "description",
+        "price",
+        "stock",
+        "imageUrl",
+        "gallery",
+        "specs",
+        "isFeatured",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order with immutable item snapshots and Midtrans payment status.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "recipientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "recipientPhone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30
+        },
+        "recipientEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 500
+        },
+        "shippingMethod": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "shippingCost": {
+          "type": "number"
+        },
+        "orderNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "orderStatus": {
+          "type": "string",
+          "enum": ["PENDING_PAYMENT", "PROCESSING", "SHIPPED", "COMPLETED", "CANCELLED"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["PENDING", "PAID", "FAILED", "EXPIRED", "CANCELLED", "REFUNDED", "PARTIALLY_REFUNDED"]
+        },
+        "paymentMethod": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "midtransTransactionId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "snapToken": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "virtualAccountNumber": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "paymentDeadline": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "stockDeducted": {
+          "type": "boolean"
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of 1..20 immutable order item snapshot maps."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerEmail",
+        "recipientName",
+        "recipientPhone",
+        "recipientEmail",
+        "shippingAddress",
+        "shippingMethod",
+        "shippingCost",
+        "subtotal",
+        "discount",
+        "totalAmount",
+        "orderStatus",
+        "paymentStatus",
+        "stockDeducted",
+        "items",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Payment transaction log tied to an existing order.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "transactionId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "transactionToken": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "paymentType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "transactionStatus": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "appStatus": {
+          "type": "string",
+          "enum": ["PENDING", "PAID", "FAILED", "EXPIRED", "CANCELLED", "REFUNDED", "PARTIALLY_REFUNDED"]
+        },
+        "fraudStatus": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "amount": {
+          "type": "number"
+        },
+        "paidAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "orderNumber",
+        "userId",
+        "transactionId",
+        "paymentType",
+        "transactionStatus",
+        "appStatus",
+        "amount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentNotification": {
+      "title": "PaymentNotification",
+      "description": "Audit log of Midtrans payment status notifications.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "transactionId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "eventType": {
+          "type": "string",
+          "enum": ["CREATED", "SETTLEMENT", "PENDING", "EXPIRE", "DENY", "CANCEL"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 400
+        },
+        "paymentType": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "processingStatus": {
+          "type": "string",
+          "enum": ["PROCESSED", "IGNORED_DUPLICATE", "IGNORED_OUTDATED"]
+        },
+        "receivedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "orderNumber",
+        "userId",
+        "transactionId",
+        "eventType",
+        "title",
+        "summary",
+        "processingStatus",
+        "receivedAt"
+      ]
+    },
+    "SeedMeta": {
+      "title": "SeedMeta",
+      "description": "Sentinel record indicating initial catalog demo seed completed.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean"
+        },
+        "seededBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "seededAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seeded", "seededBy", "seededAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private user account profiles with PII isolated to owner or admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "AdminMarker" },
+      "description": "Trusted admin role registry documents."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "Category" },
+      "description": "Publicly readable catalog categories, admin write only."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Showroom catalog products; active products publicly readable, admin write only."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "Order" },
+      "description": "Customer orders with PII and payment statuses, scoped to owner or admin."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "PaymentRecord" },
+      "description": "Payment transaction history linked to orders."
+    },
+    "/paymentNotifications/{notificationId}": {
+      "schema": { "$ref": "PaymentNotification" },
+      "description": "Midtrans payment notification event log."
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "SeedMeta" },
+      "description": "Application metadata sentinel documents such as seed state."
+    }
+  }
+}
